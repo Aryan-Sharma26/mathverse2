@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MathVerse — The World in Numbers</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#071023; --card:#0b1220; --muted: #9fb0c8; --accent:#06b6d4; --glow: rgba(6,182,212,0.14);
+    --glass: rgba(255,255,255,0.03);
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#041025 0%, #071023 60%);color:#e6f0fb}
+  .wrap{max-width:1100px;margin:22px auto;padding:20px}
+  header{display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo .mark{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:grid;place-items:center;box-shadow:0 6px 30px var(--glow)}
+  h1{font-size:20px;margin:0}
+  nav{margin-left:auto;display:flex;gap:8px}
+  nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600}
+  nav a.active{background:var(--glass);color:#e6f0fb;border:1px solid rgba(255,255,255,0.04)}
+  main{margin-top:18px}
+  .hero{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:center}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:14px;padding:18px;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+  .lead{color:var(--muted);font-size:15px;line-height:1.5}
+  .btn{background:var(--accent);color:#042;display:inline-block;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .tool{padding:12px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+  .small{font-size:13px;color:var(--muted)}
+  section{margin-top:18px}
+  h2{margin:6px 0 12px 0}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  footer{margin-top:28px;padding:14px;border-radius:12px;background:transparent;color:var(--muted);font-size:13px}
+  /* Interactive forms */
+  label{display:block;font-weight:600;margin-top:8px}
+  input[type=text], input[type=number], select{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+  .row{display:flex;gap:8px}
+  .row>div{flex:1}
+  /* nice code block*/
+  pre{background:#051021;padding:10px;border-radius:8px;overflow:auto}
+  /* mobile */
+  @media (max-width:900px){ .hero{grid-template-columns:1fr} nav{display:none} }
+</style>
+<!-- MathJax for nice math rendering -->
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="mark">∑</div>
+      <div>
+        <h1>MathVerse</h1>
+        <div class="small">The world in numbers — simple math that everyone understands</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#home" data-page="home" class="active">Home</a>
+      <a href="#facts" data-page="facts">Math Facts</a>
+      <a href="#daily" data-page="daily">Math in Life</a>
+      <a href="#connected" data-page="connected">Everything Connected</a>
+      <a href="#tools" data-page="tools">Interactive Tools</a>
+      <a href="#about" data-page="about">About</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Home -->
+    <section id="home" class="page">
+      <div class="hero">
+        <div class="card">
+          <h2>Welcome to MathVerse</h2>
+          <p class="lead">MathVerse turns everyday numbers into stories. It uses only maths an 8th grader can follow — algebra, geometry, ratios and percentages — to explain health, money, nature and more. Explore tools, cool facts, and visual explanations that make math useful and mind-blowing.</p>
+          <div style="margin-top:12px">
+            <a class="btn" href="#tools" onclick="routeTo('tools')">Explore Tools</a>
+            <span style="margin-left:12px" class="small">No account. Works offline in the browser.</span>
+          </div>
+
+          <div style="margin-top:18px">
+            <h3 style="margin:0 0 8px 0">Site capabilities</h3>
+            <ul style="margin:0 0 0 18px" class="small">
+              <li>Health estimator (BMI + simple guidance)</li>
+              <li>Budget & savings planner using percentages</li>
+              <li>Speed / Distance / Time visualizer</li>
+              <li>Age & time calculators, random math entertainment</li>
+              <li>Clear step-by-step explanations in plain language</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Quick Actions</h3>
+          <div class="tools">
+            <div class="tool">
+              <strong>BMI Checker</strong>
+              <div class="small">Understand body mass index — simple and explained.</div>
+              <div style="margin-top:8px"><button class="btn" onclick="routeTo('tools'); showTool('bmi')">Open</button></div>
+            </div>
+            <div class="tool">
+              <strong>Budget Planner</strong>
+              <div class="small">Split expenses and set savings goals.</div>
+              <div style="margin-top:8px"><button class="btn" onclick="routeTo('tools'); showTool('budget')">Open</button></div>
+            </div>
+            <div class="tool">
+              <strong>Pattern Visualizer</strong>
+              <div class="small">Draw shapes, see math patterns like Fibonacci & symmetry.</div>
+              <div style="margin-top:8px"><button class="btn" onclick="routeTo('tools'); showTool('pattern')">Open</button></div>
+            </div>
+            <div class="tool">
+              <strong>Speed Visualizer</strong>
+              <div class="small">See speed = distance / time in action.</div>
+              <div style="margin-top:8px"><button class="btn" onclick="routeTo('tools'); showTool('speed')">Open</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="card">
+        <h3 style="margin-top:0">Why MathVerse exists</h3>
+        <p class="small">Numbers shape our choices every day — from buying groceries to checking our health. MathVerse shows that simple equations and clear thinking can help people make better decisions, save money, and understand the world. The goal: make math friendly, useful and surprising.</p>
+      </div>
+    </section>
+
+    <!-- Facts -->
+    <section id="facts" class="page" style="display:none">
+      <div class="card">
+        <h2>Fun & Surprising Math Facts</h2>
+        <div class="facts">
+          <div class="card">
+            <h3>Pi Everywhere</h3>
+            <p class="small">Pi (π ≈ 3.1416) appears when we measure circles: circumference = π × diameter. From wheels to pizza, circles follow the same rule.</p>
+          </div>
+          <div class="card">
+            <h3>Fibonacci in Nature</h3>
+            <p class="small">The Fibonacci sequence (1,1,2,3,5,8...) shows up in sunflowers, pinecones and shells. It connects to how plants pack seeds efficiently.</p>
+          </div>
+          <div class="card">
+            <h3>Percentages Save Money</h3>
+            <p class="small">A 20% discount means you pay 80% of the price. Using percentages makes comparing deals easy.</p>
+          </div>
+          <div class="card">
+            <h3>Geometry in Art</h3>
+            <p class="small">Artists use symmetry and proportions (like the Golden Ratio) to make images pleasing to the eye.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily -->
+    <section id="daily" class="page" style="display:none">
+      <div class="card">
+        <h2>Math in Daily Life — Simple Examples</h2>
+        <ul class="small">
+          <li><b>Cooking:</b> Recipes use ratios. Doubling a recipe multiplies each ingredient by 2.</li>
+          <li><b>Shopping:</b> Calculate total after discount: Final = Price × (1 − discount%).</li>
+          <li><b>Travel:</b> Time = Distance / Speed. If you travel 60 km at 30 km/h it takes 2 hours.</li>
+          <li><b>Home DIY:</b> Area of a rectangle = length × width (helps buy tiles or paint).</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Short Lessons — 8th grade friendly</h3>
+        <p class="small"><b>Linear equation:</b> y = mx + c. Example: If you earn ₹50 per hour (m=50) and had ₹100 saved (c=100), after x hours you have y = 50x + 100.</p>
+        <p class="small"><b>Percent:</b> 25% = 25/100 = 0.25. To find 25% of 200, compute 200 × 0.25 = 50.</p>
+      </div>
+    </section>
+
+    <!-- Connected -->
+    <section id="connected" class="page" style="display:none">
+      <div class="card">
+        <h2>How Everything Is Connected by Math</h2>
+        <p class="small">Math finds patterns. The same simple rules describe different things. Example: sine waves describe sound (vibrating strings), light waves, and ocean waves. Learning one concept can unlock many ideas.</p>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <div class="card" style="flex:1;min-width:260px">
+            <h4>Music & Math</h4>
+            <p class="small">Notes have frequencies. Ratios of frequencies make chords sound pleasant. The octave is a 2:1 frequency ratio.</p>
+          </div>
+          <div class="card" style="flex:1;min-width:260px">
+            <h4>Nature & Geometry</h4>
+            <p class="small">Spiral shells and hurricanes often follow logarithmic spirals — the same shape scaled larger or smaller.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section id="tools" class="page" style="display:none">
+      <div class="card">
+        <h2>Interactive Tools — All 8th Grade Friendly</h2>
+        <p class="small">Each tool shows the equation, explains it in simple language, and gives a visual to help understanding.</p>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <h3>1) BMI & Health Helper</h3>
+            <p class="small">BMI = weight (kg) ÷ (height (m))². This gives a simple indication of body weight relative to height. It is not a full health diagnosis.</p>
+            <div style="margin-top:8px">
+              <label>Weight (kg)</label><input id="weight" type="number" min="10" step="0.1" value="60">
+              <label>Height (cm)</label><input id="height" type="number" min="80" step="0.1" value="170">
+              <div style="margin-top:8px" class="row"><div><button class="btn" onclick="calcBMI()">Calculate BMI</button></div><div><button class="btn" onclick="explainBMI()">Explain</button></div></div>
+            </div>
+            <div id="bmiResult" class="small" style="margin-top:8px"></div>
+          </div>
+
+          <div style="width:420px;flex-shrink:0">
+            <canvas id="bmiChart" width="400" height="200" style="background:#021125;border-radius:8px"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start">
+          <div style="flex:1;min-width:260px">
+            <h3>2) Budget & Savings Planner</h3>
+            <p class="small">Enter monthly income. Allocate percentages to needs, wants and savings. See how changing percentages affects savings.</p>
+            <label>Monthly Income (₹)</label><input id="income" type="number" value="20000">
+            <div class="row">
+              <div><label>Needs (%)</label><input id="needs" type="number" value="50"></div>
+              <div><label>Wants (%)</label><input id="wants" type="number" value="30"></div>
+              <div><label>Savings (%)</label><input id="savings" type="number" value="20"></div>
+            </div>
+            <div style="margin-top:8px" class="row"><div><button class="btn" onclick="calcBudget()">Calculate</button></div><div><button class="btn" onclick="suggestBudget()">Suggest</button></div></div>
+            <div id="budgetResult" class="small" style="margin-top:8px"></div>
+          </div>
+
+          <div style="width:420px;flex-shrink:0">
+            <canvas id="budgetChart" width="400" height="200" style="background:#021125;border-radius:8px"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start">
+          <div style="flex:1;min-width:260px">
+            <h3>3) Speed • Distance • Time Visualizer</h3>
+            <p class="small">Equation: Speed = Distance ÷ Time. Enter two values and compute the third. Visual shows movement.</p>
+            <div class="row"><div><label>Distance (km)</label><input id="distance" type="number" value="120"></div><div><label>Speed (km/h)</label><input id="speed" type="number" value="60"></div><div><label>Time (h)</label><input id="time" type="number" value="2"></div></div>
+            <div style="margin-top:8px" class="row"><div><button class="btn" onclick="calcSDT()">Compute Missing</button></div><div><button class="btn" onclick="animateTrip()">Animate</button></div></div>
+            <div id="sdtResult" class="small" style="margin-top:8px"></div>
+          </div>
+
+          <div style="width:420px;flex-shrink:0">
+            <canvas id="sdtCanvas" width="400" height="200" style="background:#021125;border-radius:8px"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>4) Pattern Visualizer (Fibonacci & Symmetry)</h3>
+        <div class="small">Choose a pattern and watch it draw. You can copy the simple math behind it.</div>
+        <div style="margin-top:8px" class="row"><div><select id="patternSel"><option value="fib">Fibonacci Spiral</option><option value="sym">Radial Symmetry</option></select></div><div><button class="btn" onclick="drawPattern()">Draw</button></div></div>
+        <div style="margin-top:8px"><canvas id="patternCanvas" width="820" height="300" style="background:#021125;border-radius:8px;width:100%"></canvas></div>
+      </div>
+
+    </section>
+
+    <!-- About -->
+    <section id="about" class="page" style="display:none">
+      <div class="card">
+        <h2>About MathVerse</h2>
+        <p class="small">MathVerse is a single-file educational experience: fast, offline-capable and designed for exhibitions, classrooms and curious people. Its purpose is to make math practical, approachable and beautiful.</p>
+        <h3>Intentions & Impact</h3>
+        <ul class="small">
+          <li>Help students learn through visual examples.</li>
+          <li>Give families tools to make healthy and financial choices.</li>
+          <li>Show that math connects arts, nature and technology.</li>
+        </ul>
+        <p class="small">If you'd like, I can add downloadable handouts, print-ready posters, or a teacher mode that steps through lessons.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Made with ❤️ for curious minds. All calculations here are basic guides — not professional medical or financial advice.
+  </footer>
+</div>
+
+<script>
+// Simple SPA routing
+const pages = document.querySelectorAll('.page');
+const navLinks = document.querySelectorAll('nav a');
+function routeTo(page){
+  window.location.hash = page;
+  showPage(page);
+}
+function showPage(page){
+  pages.forEach(p=>{ p.style.display = (p.id===page)?'block':'none'; });
+  navLinks.forEach(a=> a.classList.toggle('active', a.dataset.page===page));
+  MathJax && MathJax.typesetPromise && MathJax.typesetPromise();
+}
+window.addEventListener('hashchange', ()=>{ const p = location.hash.replace('#','') || 'home'; showPage(p); });
+showPage(location.hash.replace('#','') || 'home');
+
+/* ===================== TOOL: BMI ===================== */
+const bmiResult = document.getElementById('bmiResult');
+const bmiChart = document.getElementById('bmiChart');
+function calcBMI(){
+  const w = parseFloat(document.getElementById('weight').value);
+  const hcm = parseFloat(document.getElementById('height').value);
+  if(!w || !hcm){ bmiResult.innerHTML = '<span class="small">Enter valid weight and height.</span>'; return; }
+  const h = hcm/100; const bmi = w / (h*h);
+  const bmiRounded = Math.round(bmi*10)/10;
+  let cat = '';
+  if(bmi < 18.5) cat = 'Underweight'; else if(bmi < 25) cat = 'Normal weight'; else if(bmi < 30) cat = 'Overweight'; else cat = 'Obese';
+  bmiResult.innerHTML = `<div><strong>BMI: ${bmiRounded}</strong> — ${cat}</div><div class="small">Formula: BMI = weight ÷ (height in meters)². Example: 60 ÷ (1.70×1.70) ≈ 20.8</div>`;
+  drawBMIChart(bmi);
+}
+function explainBMI(){ bmiResult.innerHTML += '<div class="small">BMI is a simple number to compare weight with height. It does NOT replace medical advice. Use it to spot big differences, not to fully judge health.</div>'; }
+function drawBMIChart(bmi){ const ctx=bmiChart.getContext('2d'); ctx.clearRect(0,0,bmiChart.width,bmiChart.height); const w=bmiChart.width,h=bmiChart.height; // draw scale
+  ctx.fillStyle='#062233'; ctx.fillRect(0,0,w,h);
+  // colored zones
+  const zones=[{max:18.5,color:'#8fb3ff'},{max:25,color:'#7ef3d6'},{max:30,color:'#ffd27a'},{max:50,color:'#ff9a9a'}];
+  let startX=20; const scaleW=w-40; const maxB=50; zones.forEach(z=>{ const x = startX + (z.max/maxB)*scaleW; ctx.fillStyle=z.color; ctx.fillRect(startX,40,x-startX,40); startX = x; });
+  // mark BMI
+  const xPos = 20 + Math.min(bmi,50)/50*scaleW; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(xPos,60,6,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='12px Inter'; ctx.fillText('You', xPos-10, 90);
+}
+
+/* ===================== TOOL: Budget ===================== */
+const budgetResult = document.getElementById('budgetResult');
+const budgetChart = document.getElementById('budgetChart');
+function calcBudget(){ const inc = parseFloat(document.getElementById('income').value)||0; const needs = Number(document.getElementById('needs').value)||0; const wants = Number(document.getElementById('wants').value)||0; const savings = Number(document.getElementById('savings').value)||0; if(needs+wants+savings !== 100){ budgetResult.innerHTML = '<div class="small">Percentages should add to 100. Use Suggest to auto-fill.</div>'; return; }
+  const needsAmt = Math.round(inc*needs/100); const wantsAmt = Math.round(inc*wants/100); const savingsAmt = Math.round(inc*savings/100);
+  budgetResult.innerHTML = `<div><strong>Needs:</strong> ₹${needsAmt} • <strong>Wants:</strong> ₹${wantsAmt} • <strong>Savings:</strong> ₹${savingsAmt}</div><div class="small">Tip: Increase savings percent by reducing wants a little each month.</div>`;
+  drawBudgetChart([needsAmt,wantsAmt,savingsAmt]); }
+function suggestBudget(){ // simple 50/30/20
+  document.getElementById('needs').value = 50; document.getElementById('wants').value = 30; document.getElementById('savings').value = 20; calcBudget(); }
+function drawBudgetChart(values){ const ctx = budgetChart.getContext('2d'); ctx.clearRect(0,0,budgetChart.width,budgetChart.height); const w = budgetChart.width, h=budgetChart.height; const total = values.reduce((a,b)=>a+b,0); let start=20; values.forEach((v,i)=>{ const width = Math.round((v/total)*(w-40)); ctx.fillStyle = i===0? '#7ef3d6' : (i===1? '#89a9ff': '#ffd27a'); ctx.fillRect(start,50,width,60); start+=width; }); ctx.fillStyle='#fff'; ctx.font='12px Inter'; ctx.fillText('Needs',30,45); ctx.fillText('Wants', w/2-20,45); ctx.fillText('Savings', w-90,45); }
+
+/* ===================== TOOL: Speed-Distance-Time ===================== */
+const sdtResult = document.getElementById('sdtResult');
+const sdtCanvas = document.getElementById('sdtCanvas');
+function calcSDT(){ const d = parseFloat(document.getElementById('distance').value); const s = parseFloat(document.getElementById('speed').value); const t = parseFloat(document.getElementById('time').value); // if any is empty or zero, compute missing
+  if(!d){ if(s && t){ document.getElementById('distance').value = (s*t).toFixed(2); sdtResult.innerHTML = `<div class="small">Distance = Speed × Time = ${s} × ${t} = ${(s*t).toFixed(2)} km</div>`; } else sdtResult.innerHTML = '<div class="small">Provide two values to compute the third.</div>'; }
+  else if(!s){ if(d && t){ document.getElementById('speed').value = (d/t).toFixed(2); sdtResult.innerHTML = `<div class="small">Speed = Distance ÷ Time = ${d} ÷ ${t} = ${(d/t).toFixed(2)} km/h</div>`; } }
+  else if(!t){ if(d && s){ document.getElementById('time').value = (d/s).toFixed(2); sdtResult.innerHTML = `<div class="small">Time = Distance ÷ Speed = ${d} ÷ ${s} = ${(d/s).toFixed(2)} h</div>`; } }
+  else { sdtResult.innerHTML = '<div class="small">All values present — change one to blank if you want to compute it.</div>'; }
+  drawTrip(); }
+function drawTrip(){ const ctx = sdtCanvas.getContext('2d'); ctx.clearRect(0,0,sdtCanvas.width,sdtCanvas.height); ctx.fillStyle='#021125'; ctx.fillRect(0,0,sdtCanvas.width,sdtCanvas.height); const d = parseFloat(document.getElementById('distance').value)||0; const s = parseFloat(document.getElementById('speed').value)||0; const t = parseFloat(document.getElementById('time').value)||0; // draw a road
+  ctx.fillStyle='#fff'; ctx.fillRect(20,140,360,6); ctx.fillStyle='#ffd27a'; const carX = 20 + Math.min(d,500)/500*360; ctx.fillRect(carX-8,120,16,20); ctx.fillStyle='#fff'; ctx.font='12px Inter'; ctx.fillText(`Distance: ${d} km`,20,30); ctx.fillText(`Speed: ${s} km/h`,20,50); ctx.fillText(`Time: ${t} h`,20,70); }
+function animateTrip(){ // simple animation across canvas
+  const ctx = sdtCanvas.getContext('2d'); const d = parseFloat(document.getElementById('distance').value)||100; const t = parseFloat(document.getElementById('time').value)||2; const totalFrames = Math.max(60, Math.round(t*30)); let frame=0; function step(){ ctx.clearRect(0,0,sdtCanvas.width,sdtCanvas.height); ctx.fillStyle='#021125'; ctx.fillRect(0,0,sdtCanvas.width,sdtCanvas.height); ctx.fillStyle='#fff'; ctx.fillRect(20,140,360,6); const frac = frame/totalFrames; const x = 20 + frac*360; ctx.fillStyle='#ffd27a'; ctx.fillRect(x-8,120,16,20); ctx.fillStyle='#fff'; ctx.fillText(`Progress: ${(frac*100).toFixed(0)}%`,20,30); frame++; if(frame<=totalFrames) requestAnimationFrame(step); }
+  step(); }
+
+/* ===================== TOOL: Patterns ===================== */
+const patternCanvas = document.getElementById('patternCanvas');
+function drawPattern(){ const sel = document.getElementById('patternSel').value; const ctx = patternCanvas.getContext('2d'); ctx.clearRect(0,0,patternCanvas.width,patternCanvas.height); ctx.fillStyle='#021125'; ctx.fillRect(0,0,patternCanvas.width,patternCanvas.height); if(sel==='fib') drawFibonacci(); else drawSymmetry(); }
+function drawFibonacci(){ const ctx = patternCanvas.getContext('2d'); const cx = 410, cy = 150; let a=1,b=1; ctx.strokeStyle='#7ef3d6'; ctx.lineWidth=2; for(let i=0;i<9;i++){ const r = (a)*6; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke(); const c = a+b; a=b; b=c; }
+  // explanation
+  const info = 'Fibonacci numbers grow by adding the two before. Plants use these counts to pack seeds.'; ctx.fillStyle='#cfeaf4'; ctx.font='12px Inter'; ctx.fillText(info,20,20);
+}
+function drawSymmetry(){ const ctx = patternCanvas.getContext('2d'); const cx = 410, cy = 150; ctx.strokeStyle='#89a9ff'; ctx.lineWidth=1.5; for(let i=0;i<24;i++){ ctx.beginPath(); ctx.moveTo(cx,cy); const ang = i*(Math.PI*2/24); const x = cx + Math.cos(ang)*120; const y = cy + Math.sin(ang)*120; ctx.lineTo(x,y); ctx.stroke(); }
+  const info = 'Radial symmetry shows repeated spokes — common in flowers and wheels.'; ctx.fillStyle='#cfeaf4'; ctx.font='12px Inter'; ctx.fillText(info,20,20);
+}
+
+// small helpers: show specific tool UI
+function showTool(id){ routeTo('tools'); setTimeout(()=>{ const elMap = {bmi: 'weight', budget:'income', pattern:'patternSel', speed:'distance'}; if(id==='bmi'){ document.getElementById('weight').focus(); } if(id==='budget'){ document.getElementById('income').focus(); } if(id==='pattern'){ document.getElementById('patternSel').focus(); } if(id==='speed'){ document.getElementById('distance').focus(); } },200); }
+
+// accessibility: keyboard navigation for nav
+document.addEventListener('keyup', (e)=>{ if(e.key==='1') routeTo('home'); if(e.key==='2') routeTo('facts'); if(e.key==='3') routeTo('daily'); if(e.key==='4') routeTo('connected'); if(e.key==='5') routeTo('tools'); if(e.key==='6') routeTo('about'); });
+
+</script>
+</body>
+</html>
